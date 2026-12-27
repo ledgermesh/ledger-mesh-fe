@@ -1,0 +1,72 @@
+// 1. Load centralized Material 3 theme & CSS variables
+@use './styles/theme';
+
+// 2. Establish explicit CSS cascade layer order:
+//    Tailwind base (preflight) < Material tokens/base < components < Tailwind utilities
+@layer theme, base, material, components, utilities;
+
+// 3. Import Tailwind CSS v4
+@import 'tailwindcss';
+
+// 4. Enable class-based dark variant (`dark:*`) alongside ThemeService's `.dark` class
+@custom-variant dark (&:where(.dark, .dark *));
+
+// 5. Map Angular Material M3 CSS variables (--mat-sys-*) into Tailwind v4 utilities
+//    Using `@theme inline` ensures utility classes reference `var(--mat-sys-*)`
+//    dynamically for live light/dark mode switching.
+@theme inline {
+  --color-primary: var(--mat-sys-primary);
+  --color-on-primary: var(--mat-sys-on-primary);
+  --color-primary-container: var(--mat-sys-primary-container);
+  --color-on-primary-container: var(--mat-sys-on-primary-container);
+
+  --color-secondary: var(--mat-sys-secondary);
+  --color-on-secondary: var(--mat-sys-on-secondary);
+  --color-secondary-container: var(--mat-sys-secondary-container);
+  --color-on-secondary-container: var(--mat-sys-on-secondary-container);
+
+  --color-tertiary: var(--mat-sys-tertiary);
+  --color-on-tertiary: var(--mat-sys-on-tertiary);
+  --color-tertiary-container: var(--mat-sys-tertiary-container);
+  --color-on-tertiary-container: var(--mat-sys-on-tertiary-container);
+
+  --color-error: var(--mat-sys-error);
+  --color-on-error: var(--mat-sys-on-error);
+  --color-error-container: var(--mat-sys-error-container);
+  --color-on-error-container: var(--mat-sys-on-error-container);
+
+  --color-surface: var(--mat-sys-surface);
+  --color-surface-dim: var(--mat-sys-surface-dim);
+  --color-surface-bright: var(--mat-sys-surface-bright);
+  --color-surface-container-lowest: var(--mat-sys-surface-container-lowest);
+  --color-surface-container-low: var(--mat-sys-surface-container-low);
+  --color-surface-container: var(--mat-sys-surface-container);
+  --color-surface-container-high: var(--mat-sys-surface-container-high);
+  --color-surface-container-highest: var(--mat-sys-surface-container-highest);
+  --color-on-surface: var(--mat-sys-on-surface);
+  --color-on-surface-variant: var(--mat-sys-on-surface-variant);
+
+  --color-outline: var(--mat-sys-outline);
+  --color-outline-variant: var(--mat-sys-outline-variant);
+
+  --color-cta: var(--app-cta);
+  --color-on-cta: var(--app-on-cta);
+  --color-cta-hover: var(--app-cta-hover);
+  --color-success: var(--app-success);
+  --color-on-success: var(--app-on-success);
+  --color-warning: var(--app-warning);
+  --color-on-warning: var(--app-on-warning);
+  --color-surface-elevated: var(--app-surface-elevated);
+  --color-border-subtle: var(--app-border-subtle);
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+// 6. Prevent Tailwind v4 Preflight (`border: 0 solid`) from breaking
+//    Angular Material outlined form-field notch & divider borders
+@layer base {
+  .mdc-notched-outline__notch {
+    border-right: none;
+  }
+}

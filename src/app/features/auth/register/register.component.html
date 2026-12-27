@@ -1,0 +1,94 @@
+<mat-card appearance="outlined" class="auth-card !rounded-3xl p-7 sm:p-9">
+  <div class="mb-7 space-y-1.5">
+    <h1 class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-on-surface m-0">
+      Create your account
+    </h1>
+    <p class="text-sm text-on-surface-variant m-0">
+      Get started with Ledger Mesh in seconds
+    </p>
+  </div>
+
+  <form class="flex flex-col gap-3.5" novalidate>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>First name</mat-label>
+        <input
+          matInput
+          type="text"
+          name="firstName"
+          autocomplete="given-name"
+          placeholder="Jane"
+          maxlength="100"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Last name</mat-label>
+        <input
+          matInput
+          type="text"
+          name="lastName"
+          autocomplete="family-name"
+          placeholder="Doe"
+          maxlength="100"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Email address</mat-label>
+      <mat-icon matIconPrefix class="!text-[20px] !w-5 !h-5 text-on-surface-variant">mail</mat-icon>
+      <input
+        matInput
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="name@company.com"
+        maxlength="255"
+        required
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Password</mat-label>
+      <mat-icon matIconPrefix class="!text-[20px] !w-5 !h-5 text-on-surface-variant">lock</mat-icon>
+      <input
+        matInput
+        [type]="hidePassword() ? 'password' : 'text'"
+        name="password"
+        autocomplete="new-password"
+        placeholder="Create a strong password"
+        minlength="8"
+        maxlength="100"
+        required
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="hidePassword.set(!hidePassword())"
+        [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+      >
+        <mat-icon class="!text-[20px] !w-5 !h-5">{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+      </button>
+      <mat-hint>Use 8 to 100 characters</mat-hint>
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      type="submit"
+      class="w-full !h-12 !text-[15px] !font-semibold tracking-tight mt-2"
+    >
+      Create account
+    </button>
+  </form>
+
+  <div class="mt-7 pt-6 border-t border-outline-variant text-center text-sm text-on-surface-variant">
+    Already have an account?
+    <a routerLink="/login" class="font-semibold text-primary hover:underline ml-1 no-underline">
+      Sign in
+    </a>
+  </div>
+</mat-card>

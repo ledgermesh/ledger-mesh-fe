@@ -1,0 +1,17 @@
+---
+description: Modern Angular 22 (Signals, Standalone, OnPush, Material M3, Tailwind CSS v4) coding rules
+globs:
+  - "src/**/*.ts"
+  - "src/**/*.html"
+  - "src/**/*.scss"
+alwaysApply: true
+---
+
+Follow `AGENTS.md` for all Angular development in this workspace:
+
+- Use standalone components (omit redundant `standalone: true`), `ChangeDetectionStrategy.OnPush`, `inject()` DI, and lazy-loaded routes (`loadComponent`).
+- Use Signals (`signal`, `computed`, `linkedSignal`, `effect`, `input`, `output`, `model`, `viewChild`) instead of `@Input()`, `@Output()`, or `@ViewChild()`.
+- Use built-in template control flow (`@if`, `@for` with `track`, `@switch`, `@defer`) and native `[class.*]` / `[style.*]` bindings instead of `*ngIf`, `*ngFor`, `ngClass`, or `ngStyle`.
+- Centralize all colors and Material M3 overrides in `src/styles/_theme.scss`; style components with Tailwind v4 utilities mapped to `--mat-sys-*` / `--app-*` tokens (`bg-surface`, `bg-surface-elevated`, `text-on-surface`, `border-outline-variant`, `bg-cta`, `text-on-cta`).
+- Use `matIconPrefix` on leading `<mat-icon>` elements in `<mat-form-field>` and keep `mat-icon` width/height matched to font size.
+- Avoid `any`; verify changes with `npm run build` and `npm test -- --watch=false`.

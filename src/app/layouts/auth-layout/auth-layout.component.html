@@ -1,0 +1,37 @@
+<div class="auth-shell min-h-screen bg-surface text-on-surface flex flex-col transition-colors duration-200">
+  <header class="w-full">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <a routerLink="/login" class="flex items-center gap-3 text-on-surface no-underline group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-cta text-on-cta shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <mat-icon class="!text-[20px] !w-5 !h-5">account_balance</mat-icon>
+        </div>
+        <span class="font-display text-xl font-bold tracking-tight">Ledger Mesh</span>
+      </a>
+
+      <button
+        type="button"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-elevated px-3.5 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors cursor-pointer"
+      >
+        <mat-icon class="!text-[16px] !w-4 !h-4">
+          {{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}
+        </mat-icon>
+        <span>{{ themeService.isDark() ? 'Light' : 'Dark' }}</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
+    <div class="w-full max-w-[440px]">
+      <router-outlet />
+    </div>
+  </main>
+
+  <footer class="py-6 text-center text-xs text-on-surface-variant">
+    <span class="inline-flex items-center gap-1.5">
+      <mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-success">verified_user</mat-icon>
+      Ledger Mesh Banking &middot; Modern Financial Infrastructure
+    </span>
+  </footer>
+</div>
